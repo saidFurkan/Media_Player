@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1d1a2e" />
+    <title>Media Player</title>
+    <link rel="icon" href="/icons/scheme.ico" />
+    <link rel="stylesheet" href="/src/styles/style.css" />
+    <script type="module" src="/src/pages/home.ts"></script>
+  </head>
+  <body class="home-page">
+    <header class="site-header">
+      <a href="/"><img class="logo" src="/icons/logo.png" alt="Media Player" /></a>
+      <nav>
+        <a href="/" aria-current="page">Download</a>
+        <a href="/music.html">Music</a>
+        <a href="/video.html">Video</a>
+      </nav>
+    </header>
+
+    <main class="download">
+      <h1>Save a YouTube video to this computer</h1>
+      <form id="downloadForm" novalidate>
+        <label for="ytLink">YouTube link</label>
+        <input id="ytLink" type="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…" />
+        <fieldset>
+          <legend>Format</legend>
+          <label><input type="radio" name="format" value="mp3" checked /><span>mp3, audio only</span></label>
+          <label><input type="radio" name="format" value="mp4" /><span>mp4, video</span></label>
+        </fieldset>
+        <button class="button" type="submit">Download</button>
+      </form>
+      <p class="players">
+        Already have the files? Play them in <a href="/music.html">Music</a> or
+        <a href="/video.html">Video</a>.
+      </p>
+    </main>
+    <div class="waves" aria-hidden="true">
+      <div class="wave wave-top"></div>
+      <div class="wave wave-middle"></div>
+      <div class="wave wave-bottom"></div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,631 @@
+@import '@fontsource-variable/bitter';
+
+:root {
+  --night: #1d1a2e;
+  --plum: #4a2350;
+  --raised: #2c2541;
+  --line: #53466b;
+  --text: #f3ecf5;
+  --muted: #bcaec9;
+  --pink: #ffb6c1;
+  --pink-strong: #ffd0d7;
+  --radius: 10px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: linear-gradient(var(--night) 35%, var(--plum)) fixed;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--text);
+  font:
+    1rem/1.5 'Bitter Variable',
+    Georgia,
+    serif;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--pink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+  padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
+}
+
+.logo {
+  display: block;
+  width: 84px;
+  height: 50px;
+}
+
+.site-header nav {
+  display: flex;
+  gap: clamp(0.75rem, 3vw, 1.75rem);
+}
+
+.site-header nav a {
+  padding: 0.6rem 0.1rem;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  color: var(--pink-strong);
+}
+
+.site-header nav a[aria-current] {
+  border-color: var(--pink);
+  color: var(--text);
+}
+
+/* Buttons and sliders */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--pink);
+  color: var(--night);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--pink-strong);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.icon-button[aria-pressed='true'] {
+  color: var(--pink);
+}
+
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.play-button,
+.play-button:hover {
+  background: var(--pink);
+  color: var(--night);
+}
+
+.play-button .icon {
+  width: 30px;
+  height: 30px;
+}
+
+/* --fill is the played or audible part, set by player-view.ts */
+input[type='range'] {
+  --fill: 0%;
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  background:
+    linear-gradient(var(--pink), var(--pink)) no-repeat 0 / var(--fill) 4px,
+    linear-gradient(var(--line), var(--line)) no-repeat 0 / 100% 4px;
+  cursor: pointer;
+  appearance: none;
+}
+
+input[type='range']:disabled {
+  cursor: default;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text);
+  appearance: none;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+input[type='range']:disabled::-webkit-slider-thumb {
+  visibility: hidden;
+}
+
+input[type='range']:disabled::-moz-range-thumb {
+  visibility: hidden;
+}
+
+/* Player controls */
+
+.controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.transport,
+.timeline,
+.extras {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.timeline {
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.extras #volume {
+  width: 96px;
+}
+
+.now-playing {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Playlist */
+
+.library-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.empty {
+  max-width: 45ch;
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.track-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.track:hover {
+  background: rgb(255 255 255 / 0.07);
+}
+
+.track[aria-current] {
+  background: rgb(255 182 193 / 0.14);
+  color: var(--pink);
+  font-weight: 600;
+}
+
+.track:focus-visible {
+  outline-offset: -2px;
+}
+
+.track-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.track canvas {
+  flex: none;
+  width: 112px;
+  height: auto;
+  border-radius: 6px;
+  background: var(--night);
+}
+
+/* Music: the list scrolls above a dock that stays in view */
+
+.music-page .library {
+  flex: 1;
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem) 8rem;
+}
+
+/* Keeps the current track clear of the dock when it scrolls into view */
+.music-page .track-list li {
+  scroll-margin-bottom: 12rem;
+}
+
+.dock {
+  position: sticky;
+  bottom: 0;
+  padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--raised);
+}
+
+/* Video: stage beside the list, stacked on narrow screens */
+
+.cinema {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 24rem);
+  align-content: start;
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: 1rem clamp(1rem, 4vw, 2.5rem) 2rem;
+}
+
+.stage {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--raised);
+}
+
+.stage video {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - 14rem);
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.stage .now-playing {
+  padding: 0.75rem 1rem 0;
+}
+
+.stage .controls {
+  padding: 0.5rem 1rem 0.75rem;
+}
+
+.stage:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+}
+
+.stage:fullscreen video {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+/* Download */
+
+.download {
+  z-index: 1;
+  width: 100%;
+  max-width: 42rem;
+  margin: clamp(1.5rem, 9vh, 6rem) auto 0;
+  padding: 0 clamp(1rem, 4vw, 2.5rem) 2rem;
+}
+
+.download form {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.download input[type='url'] {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+}
+
+.download ::placeholder {
+  color: var(--muted);
+}
+
+.download fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0.75rem 0;
+  padding: 0;
+  border: 0;
+}
+
+.download legend {
+  padding: 0;
+}
+
+.download fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.download input[type='radio'] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--pink);
+}
+
+.download .button {
+  justify-self: start;
+  min-width: 12rem;
+}
+
+.players {
+  margin-top: 2.5rem;
+  color: var(--muted);
+}
+
+/* Waves: always moving on the start page, moving with the music on the music page */
+
+.waves {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  height: 130px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Starts just behind the top edge of the dock */
+.music-page .waves {
+  bottom: 88px;
+}
+
+.wave {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 200%;
+  height: 110px;
+  opacity: 0.35;
+  mask: var(--shape) repeat-x 0 bottom / 50% 100%;
+  transform-origin: center bottom;
+  animation: drift 14s linear infinite;
+}
+
+.wave-top {
+  --shape: url('./wave-top.png');
+  background: #b0568f;
+}
+
+.wave-middle {
+  --shape: url('./wave-mid.png');
+  background: #8d4a96;
+  animation-duration: 20s;
+}
+
+.wave-bottom {
+  --shape: url('./wave-bot.png');
+  background: #6b3a86;
+  animation-duration: 27s;
+}
+
+.music-page:not(.playing) .wave {
+  animation-play-state: paused;
+}
+
+@keyframes drift {
+  50% {
+    transform: translateX(-25%) scaleY(0.6);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Dialogs */
+
+.dialog {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.dialog::backdrop {
+  background: rgb(10 8 20 / 0.65);
+}
+
+.dialog h2 {
+  font-size: 1.25rem;
+}
+
+.dialog p {
+  margin-top: 0.5rem;
+}
+
+.dialog .button {
+  margin-top: 1.5rem;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 1.25rem;
+  margin: 1rem 0 0;
+}
+
+.shortcuts dt {
+  color: var(--pink);
+  font-weight: 600;
+}
+
+.shortcuts dd {
+  margin: 0;
+}
+
+.progress {
+  height: 4px;
+  margin-top: 1.25rem;
+  border-radius: 2px;
+  background: linear-gradient(var(--pink), var(--pink)) no-repeat 0 / 35% 100% var(--line);
+  animation: progress 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes progress {
+  to {
+    background-position: 100%;
+  }
+}
+
+/* Narrow screens */
+
+@media (max-width: 860px) {
+  .cinema {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem;
+  }
+
+  .timeline {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .transport {
+    justify-content: space-between;
+  }
+
+  .music-page .waves {
+    bottom: 126px;
+  }
+
+  .music-page .transport {
+    grid-column: 1 / -1;
+  }
+
+  .extras #volume,
+  .help-button,
+  .music-page .extras {
+    display: none;
+  }
+
+  .play-button {
+    width: 56px;
+    height: 56px;
+  }
+
+  .cinema {
+    padding-inline: 0;
+    padding-top: 0;
+  }
+
+  .cinema .library {
+    padding-inline: 1rem;
+  }
+
+  .stage {
+    border-radius: 0;
+  }
+
+  .download .button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave,
+  .progress {
+    animation: none;
+  }
+}
