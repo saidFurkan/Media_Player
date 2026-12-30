@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1d1a2e" />
+    <title>Video | Media Player</title>
+    <link rel="icon" href="/icons/scheme.ico" />
+    <link rel="stylesheet" href="/src/styles/style.css" />
+    <script type="module" src="/src/pages/video.ts"></script>
+  </head>
+  <body class="video-page">
+    <header class="site-header">
+      <a href="/"><img class="logo" src="/icons/logo.png" alt="Media Player" /></a>
+      <nav>
+        <a href="/">Download</a>
+        <a href="/music.html">Music</a>
+        <a href="/video.html" aria-current="page">Video</a>
+      </nav>
+    </header>
+
+    <main class="cinema">
+      <section id="stage" class="stage" aria-label="Player">
+        <video id="media" playsinline></video>
+        <p id="name" class="now-playing">Nothing playing</p>
+        <div class="controls">
+          <div class="transport">
+            <button id="shuffle" class="icon-button" type="button" aria-label="Shuffle" title="Shuffle">
+              <svg class="icon" aria-hidden="true"><use href="/icons/sprite.svg#shuffle" /></svg>
+            </button>
+            <button id="previous" class="icon-button" type="button" aria-label="Previous" title="Previous">
+              <svg class="icon" aria-hidden="true"><use href="/icons/sprite.svg#previous" /></svg>
+            </button>
+            <button id="play" class="icon-button play-button" type="button" aria-label="Play" title="Play">
+              <svg class="icon" aria-hidden="true"><use href="/icons/sprite.svg#play" /></svg>
+            </button>
+            <button id="next" class="icon-button" type="button" aria-label="Next" title="Next">
+              <svg class="icon" aria-hidden="true"><use href="/icons/sprite.svg#next" /></svg>
+            </button>
+            <button id="mute" class="icon-button" type="button" aria-label="Mute" title="Mute">
+              <svg class="icon" aria-hidden="true"><use href="/icons/sprite.svg#volume-up" /></svg>
+            </button>
+          </div>
+          <div class="timeline">
+            <span id="currentTime">0:00</span>
+            <input id="seek" type="range" max="1000" value="0" disabled aria-label="Position" />
+            <span id="durationTime">0:00</span>
+          </div>
+          <div class="extras">
+            <input id="volume" type="range" max="100" value="100" aria-label="Volume" />
+            <button
+              id="fullscreen"
+              class="icon-button"
+              type="button"
+              aria-label="Full screen"
+              title="Full screen"
+            >
+              <svg class="icon" aria-hidden="true"><use href="/icons/sprite.svg#fullscreen" /></svg>
+            </button>
+            <button
+              id="help"
+              class="icon-button help-button"
+              type="button"
+              aria-label="Keyboard shortcuts"
+              title="Keyboard shortcuts"
+            >
+              <svg class="icon" aria-hidden="true"><use href="/icons/sprite.svg#keyboard" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="library" aria-label="Playlist">
+        <div class="library-head">
+          <h1>Video</h1>
+          <button id="addFiles" class="button" type="button">
+            <svg class="icon" aria-hidden="true"><use href="/icons/sprite.svg#add" /></svg> Add files
+          </button>
+          <input type="file" id="fileInput" accept="video/*" multiple hidden />
+        </div>
+        <p id="empty" class="empty">
+          Add video files from this computer to start. They are not uploaded anywhere.
+        </p>
+        <ol id="trackList" class="track-list"></ol>
+      </section>
+    </main>
+  </body>
+</html>

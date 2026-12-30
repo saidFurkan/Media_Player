@@ -1,0 +1,42 @@
+name: media-player
+
+services:
+  app:
+    build: .
+    init: true
+    ports:
+      # Bound to localhost only: other devices on the network cannot connect
+      - "127.0.0.1:8000:8000"
+    security_opt:
+      - no-new-privileges:true
+    develop:
+      watch:
+        - action: rebuild
+          path: ./server/package-lock.json
+        - action: sync+restart
+          path: ./server
+          target: /app/server
+          ignore:
+            - node_modules/
+
+  # Vite dev server with live reload: docker compose --profile dev watch
+  client:
+    profiles: [dev]
+    build:
+      context: .
+      target: client
+    command: npm run dev -- --host
+    init: true
+    depends_on: [app]
+    ports:
+      - "127.0.0.1:5173:5173"
+    develop:
+      watch:
+        - action: rebuild
+          path: ./client/package-lock.json
+        - action: sync
+          path: ./client
+          target: /app/client
+          ignore:
+            - node_modules/
+            - dist/
